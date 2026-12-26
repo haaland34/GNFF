@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GNFF – The Ultimate Football Universe</title>
+<meta name="claude:search" content="A funny football league website for GNFF with player cards, rankings, awards, match centre, player comparison, excuse generator and moderated visitor reviews. Luxury black and emerald green stadium look, with player portraits and a photo gallery.">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--card:#07130d;--gold:#3ef0a0;--blue:#12b76a;--ink:#f1fff8;--mute:#9fc2b0;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:inherit}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,sans-serif}
+h1,h2,h3,.n{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.15;margin:0 0 8px}
+header{padding:44px 16px 30px;text-align:center;background:radial-gradient(ellipse at 10% 0,#12b76a66,transparent 45%),radial-gradient(ellipse at 90% 0,#12b76a66,transparent 45%),linear-gradient(#04100a 70%,#06331f)}
+h1{font-size:clamp(56px,18vw,130px);color:var(--gold)}
+nav{display:flex;overflow-x:auto;gap:6px;padding:10px;position:sticky;top:env(safe-area-inset-top,0);background:var(--bg);z-index:2}
+nav a{white-space:nowrap;color:var(--ink);text-decoration:none;padding:6px 12px;border-radius:20px}nav a.on{background:var(--gold);color:#000}
+main{max-width:960px;margin:auto;padding:16px}
+.g{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.c{background:var(--card);border:1px solid #12b76a55;border-radius:14px;padding:14px;overflow-wrap:anywhere}
+.fut{border:2px solid var(--gold);background:linear-gradient(160deg,#0b4a30,var(--card) 55%);border-radius:14px 14px 60px 60px;padding-bottom:28px;text-align:center}
+.n{font-size:48px;color:var(--gold)}small,.m{color:var(--mute)}
+button,input,select,textarea{font:inherit;border-radius:8px;border:1px solid #12b76a88;background:#04100a;color:var(--ink);padding:9px;max-width:100%}
+input,select,textarea{width:100%;margin-bottom:8px}
+button{background:var(--blue);color:#000;border:0;font-weight:700;cursor:pointer;box-shadow:0 0 14px #12b76a77;margin:0 6px 8px 0}
+h2{font-size:32px;margin-top:12px}
+.ph{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;border:1px solid var(--gold);margin-bottom:8px}
+:root{--bg:#03060b;--card:#070d12;--gold:#53d05f;--blue:#53d05f;--ink:#efebdc;--mute:#8793a3}
+body,h1,h2,h3,.n{font-family:Roboto,sans-serif}h1,h2,h3,.n{font-weight:900}
+header{display:flex;gap:14px;align-items:center;text-align:left;padding:16px;background:var(--bg);border-bottom:1px solid #1b222c}header b{font-size:30px;letter-spacing:4px}header small{display:block;font-size:11px;letter-spacing:2px}
+nav{border-bottom:1px solid #1b222c}nav a{color:var(--mute);text-transform:uppercase;letter-spacing:2px;font-size:14px;border-radius:0}nav a.on{background:none;color:var(--gold);border-bottom:2px solid var(--gold)}
+.hero{padding:32px 4px;background:radial-gradient(circle at 85% 70%,#53d05f22,transparent 55%)}.fed{color:var(--gold);font-weight:700;letter-spacing:4px;font-size:13px}.hi{color:#e0a93b;font-weight:700;margin-top:32px;letter-spacing:2px}.hero h1{font-size:clamp(64px,21vw,150px);line-height:.88;color:var(--ink);letter-spacing:-3px}.hero h1 span{color:var(--gold);font-size:.45em;letter-spacing:3px}.btn{display:inline-block;padding:18px 24px;margin:0 10px 10px 0;border:1px solid #2a333d;border-radius:4px;color:var(--ink);text-decoration:none;font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:13px}.btn.go{background:var(--gold);border-color:var(--gold);color:#04110a}.snap{border:1px solid #4a3d17;padding:32px;margin:24px 0}.snap .n{font-size:110px;line-height:1.1}button{box-shadow:none;border-radius:4px}.c,.fut{border-color:#1f3a2a;border-radius:4px}.fut{background:var(--card);border-color:#4a3d17}
+.ph.empty{display:flex;align-items:center;justify-content:center;border-style:dashed;color:var(--mute)}
+body,button,input,select,textarea{font-family:Roboto,Arial,sans-serif}h2,h3{text-transform:uppercase;letter-spacing:1px}
+</style></head><body>
+<header><svg width="42" height="52" viewBox="0 0 42 52" fill="none" stroke="#53d05f" stroke-width="2.5" aria-hidden="true"><path d="M2 10 21 2l19 8v20c0 9-9 16-19 20C11 46 2 39 2 30Z"/><path fill="#53d05f" d="m21 12 3 7h7l-6 5 3 8-7-5-7 5 3-8-6-5h7Z"/></svg><div><b>GNFF</b><small class="m">GAJENDRA NEIGHBORHOOD FOOTBALL</small></div></header>
+<nav id="nav"></nav><main id="m"></main>
+<script>
+function nextPhoto(i){const l=(i.dataset.next||"").split("|").filter(Boolean),n=l.shift();if(n){i.dataset.next=l.join("|");i.src=n}else{const d=document.createElement("div");d.className="ph empty";d.textContent="Portrait coming soon";i.replaceWith(d)}}
+const P=(name,nick,pos,rating,goals,assists,str,power,desc,roast)=>({name,nick,pos,rating,goals,assists,str,power,desc,roast});
+let D={news:"Season kick-off: excuses are now being accepted in advance.",
+players:[
+P("Karnik Sharma","The Swiss Knife","All-rounder",91,18,14,"Versatility, stamina","Appears in three places at once","Does every job, then asks for another.","Plays every position, including referee’s adviser."),
+P("Lakshya Sharma","The Target","All-rounder",88,15,16,"Vision, passing","Laser-guided through ball","Sees passes before teammates wake up.","His passes are so advanced nobody receives them."),
+P("Shivoy Mishra","The Storm","All-rounder",86,13,11,"Energy, dribbling","Sudden turbo mode","Unpredictable to opponents and himself.","Dribbles past everyone, then past the ball."),
+P("Nakshatra Rajawat","The Comet","Attacker",92,27,8,"Pace, finishing","Shooting star strike","Lives for goals and dramatic celebrations.","Practises celebrations more than passing."),
+P("Vansh Rajawat","The Engine","All-rounder",87,12,15,"Work rate, control","Never-empty battery","Keeps running while others negotiate a break.","Runs so much the pitch files complaints."),
+P("Shubham","The Wildcard","Utility player",83,9,10,"Surprise, spirit","Unexpected brilliance","Nobody knows the plan. That is the plan.","Even his own team marks him, just in case."),
+P("Sourish","The Fortress","Defender / Goalkeeper",89,4,7,"Tackling, reflexes","The closed gate","Defends first, asks questions never.","Blocks shots, passes and occasionally teammates."),
+P("Nitai","The Fox","Poacher / Attacker",90,24,6,"Positioning, instinct","Six-yard teleport","Arrives exactly where the loose ball is.","Longest goal ever: almost two steps."),
+P("Haaland","The Wall","Goalkeeper / Defender",90,5,9,"Saves, command","Force-field gloves","Guards the goal like it owes him money.","Negotiates with every shot before saving it.")],
+rank:`Best Attacker|Nakshatra Rajawat
+Best Defender|Sourish
+Best Goalkeeper|Haaland
+Best All-Rounder|Karnik Sharma
+MVP|Karnik Sharma
+Most Entertaining|Shivoy Mishra
+Most Dangerous|Nitai
+Most Underrated|Vansh Rajawat`,
+awards:`Golden Boot|Nakshatra Rajawat
+Golden Glove|Haaland
+Player of the Season|Karnik Sharma
+Best Defender|Sourish
+Best Playmaker|Lakshya Sharma
+Best Goalkeeper|Haaland
+Most Valuable Player|Karnik Sharma
+The Comeback King|Vansh Rajawat
+The Silent Assassin|Nitai
+The Unexpected Legend|Shubham
+The Drama King|Shivoy Mishra
+The Crowd Favourite|Nakshatra Rajawat
+The Football Genius|Lakshya Sharma
+The Most Unpredictable Player|Shubham`,
+matches:`Upcoming|Gold XI v Blue XI|vs|3 January 2027|||| Bring boots. Excuses are provided.
+Result|Gold XI v Blue XI|5–4|20 December 2026|Nakshatra 2, Nitai 2, Karnik; Shivoy 2, Vansh, Shubham|Lakshya, Karnik|Nitai|A last-minute tap-in caused a ten-minute argument.`,
+legends:`The Great Wall: Haaland saved a shot, the rebound and his own reputation.
+The Two-Step Hat-trick: Nitai scored three from almost no distance.
+The 5–4 Thriller: nobody defended and everybody claimed victory.`,
+quotes:`We don’t lose matches. We conduct experiments in disappointment.
+Our goalkeeper doesn’t save goals. He negotiates with them.
+Passing is optional. Confidence is compulsory.
+The tactics were perfect. The execution filed for resignation.
+A true GNFF player never gives up. Mostly because nobody told him the match ended.
+Defence is an art. Unfortunately, some of us are abstract artists.
+Champions are made in training. Excuses are made immediately after the match.
+One team, nine players, unlimited excuses.
+The ball has more control over our players than the coach does.
+Commentary: He shoots! The corner flag is in serious trouble!
+Incident: play paused while both teams searched for the ball they were standing beside.`};
+let db,uid,approved=[],pending=[],assets,photos={},shots=[],loaded=false,a=0,b=1;
+const $=s=>document.querySelector(s),e=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt()+";"),
+L=s=>String(s||"").split("\n").filter(x=>x.trim()),card=(h,c="")=>`<div class="c ${c}">${h}</div>`,grid=x=>`<div class="g">${x.join("")}</div>`,
+opts=s=>D.players.map((p,i)=>`<option value="${i}"${i==s?" selected":""}>${e(p.name)}</option>`).join(""),
+img=(id,n)=>{const f=String(n).split(" ")[0],names=[f.toLowerCase(),f,n],more=names.flatMap(x=>["jpg","jpeg","png","JPG"].map(t=>x+"."+t));return `<img class="ph" src="${e(id||more[0])}" data-next="${e(more.join("|"))}" alt="${e(n)}" onerror="nextPhoto(this)">`},
+pc=p=>card(`${img(photos[p.name],p.name)}<div class="n">${e(p.rating)}</div><h3>${e(p.name)}</h3><b>${e(p.nick)}</b><br><small>${e(p.pos)}</small><p>${e(p.goals)} goals, ${e(p.assists)} assists</p><p>${e(p.desc)}</p><small>Strengths: ${e(p.str)}<br>Power: ${e(p.power)}<br>Awards: ${e(won(p.name))}</small>`,"fut"),
+won=n=>L(D.awards).map(x=>x.split("|")).filter(x=>x[1]==n).map(x=>x[0]).join(", ")||"Loading next season",
+trophies=s=>grid(L(s).map(x=>{const[t,n]=x.split("|"),p=D.players.find(p=>p.name==n);return card(`<div class="n">🏆</div><h3>${e(t)}</h3><b>${e(n)}</b><br><small>${e(p?.nick)}</small>`,"fut")}));
+const hero=()=>`<section class="hero"><div class="fed">GAJENDRA NEIGHBORHOOD FOOTBALL FEDERATION</div><div class="hi" lang="hi">एक मोहल्ला · एक जुनून · फुटबॉल</div><h1>GNFF <span>FOOTBALL,</span><br>WITH<br>FEELING.</h1><h3 lang="hi">यहाँ खेल सिर्फ फुटबॉल नहीं, इज़्ज़त का सवाल है!</h3><p class="m">Small Ground. Big Dreams. Bigger Arguments.</p><a class="btn go" href="#the-squad">Meet the squad →</a><a class="btn" href="#rankings">Player rankings</a><div class="snap"><small>FEDERATION SNAPSHOT</small><div class="n">${D.players.length}</div><small>ACTIVE SQUAD PLAYERS</small></div></section>`;
+let unlocked=false;
+const editor=()=>card(`<h3>Player goals</h3>${D.players.map(p=>`<label>${e(p.name)}<input type="number" min="0" class="gl" value="${e(p.goals)}"></label>`).join("")}<button data-act="goals">Save goals</button><div id="msg-goals" role="status"></div>`)+card(`<h3>Awards</h3><p class="m">Clear an award’s name to remove it. Use the empty box to add one.</p>${[...L(D.awards),"|"].map(x=>{const[t,w]=x.split("|");return `<div class="aw"><input aria-label="Award name" placeholder="New award" value="${e(t)}"><select aria-label="Winner">${D.players.map(p=>`<option${p.name==w?" selected":""}>${e(p.name)}</option>`).join("")}</select></div>`}).join("<hr>")}<button data-act="awards">Save awards</button><div id="msg-awards" role="status"></div>`);
+const V={
+Home:()=>hero()+card(`<h3>Announcement</h3>${e(D.news)}`)+`<h2>Star players</h2>`+grid([0,3,7].filter(i=>D.players[i]).map(i=>pc(D.players[i]))),
+"The Squad":()=>grid(D.players.map(pc)),
+Gallery:()=>`<h2>Gallery</h2>`+(shots.length?grid(shots.map(g=>card(img(g.photo,g.caption)+e(g.caption)))):card("Photos coming soon.")),
+Rankings:()=>trophies(D.rank),
+Awards:()=>trophies(D.awards),
+Matches:()=>grid(L(D.matches).map(x=>{const[s,t,sc,d,g,as,m,h]=x.split("|");return card(`<small>${e(s)}, ${e(d)}</small><h3>${e(t)}</h3><div class="n">${e(sc)}</div>${g?`Scorers: ${e(g)}<br>Assists: ${e(as)}<br>Man of the Match: ${e(m)}<br>`:""}<p>${e(h)}</p>`)})),
+Compare:()=>`<select id="a">${opts(a)}</select><select id="b">${opts(b)}</select><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${[a,b].map(i=>D.players[i]?pc(D.players[i]):"").join("")}</div>`,
+Circus:()=>`<h2>The Football Circus</h2>`+card(`<h3 id="q">${e(L(D.quotes)[0])}</h3><button data-act="quote">Generate another excuse</button>`)+`<h2>Roast cards</h2>`+grid(D.players.map(p=>card(`<h3>${e(p.nick)}</h3><b>${e(p.name)}</b><p>${e(p.roast)}</p>`))),
+Reviews:()=>{const tally=k=>{const c={};approved.forEach(r=>r[k]&&(c[r[k]]=(c[r[k]]||0)+1));return e(Object.entries(c).sort((x,y)=>y[1]-x[1]).map(x=>x.join(": ")).join(", ")||"No votes yet")},
+sel=(id,l)=>`<label>${l}<select id="${id}"><option value="">No vote</option>${D.players.map(p=>`<option>${e(p.name)}</option>`).join("")}</select></label>`;
+return `<h2>The GNFF Public Opinion Box</h2>`+card(`<input id="rn" maxlength="40" placeholder="Name (blank shows Anonymous)"><label>Stars<select id="rs"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label><textarea id="rt" maxlength="500" rows="3" placeholder="Your review, comments or suggestions"></textarea>${sel("fav","Favourite player")}${sel("fun","Funniest player")}${sel("best","Best player")}<input id="trap" style="display:none"><button data-act="review">Submit review</button><div id="msg" role="status"></div><small>One review per account; sending again replaces it. It appears after approval. Admins can see which account sent it.</small>`)+`<h2>What the world thinks about GNFF</h2><p class="m">Reviews may be brutally honest. GNFF management accepts absolutely no responsibility for hurt football egos.</p>`+grid(approved.map(r=>card(`<div>${"★".repeat(Math.min(5,Math.max(1,r.stars|0)))}</div><p>${e(r.text)}</p><b>${e(r.name||"Anonymous")}</b>`)))+(approved.length?"":`<p>No approved reviews yet. Be the first.</p>`)+card(`Favourite: ${tally("fav")}<br>Funniest: ${tally("fun")}<br>Best: ${tally("best")}`)},
+"Hall of Fame":()=>`<h2>Legendary moments</h2>`+grid(L(D.legends).map(x=>card("🏟️ "+e(x))))+`<h2>Award winners</h2>`+trophies(D.awards),
+About:()=>card(`<h2>About GNFF</h2><p><b>MORE THAN FOOTBALL. IT’S GNFF.</b><br>Where Legends Are Born and Defenders Get Confused.</p>Organisation concept: Based on Gajendra Choudhary<br>Founder: Anonymous<br>Website creator: Haaland<p>GNFF is not just a football league. It is a whole universe.</p><small>Ratings, statistics and matches are for entertainment, not real records.</small>`),
+Admin:()=>{if(!unlocked)return card(`<h3>Admin login</h3><p>Paste your GitHub access token.</p><input type="password" id="pw" placeholder="Token" aria-label="Token"><button data-act="unlock">Log in</button><div id="pm" role="status"></div>`);
+if(!loaded)return card("The database isn’t ready. Sign in and open the published page.");
+const p=D.players[a]||{};
+return editor()+card(`<p>Changes appear for visitors in a few minutes.</p><h3>Players</h3><select id="a">${opts(a)}</select>${Object.keys(D.players[0]||P()).concat(D.players[0]?[]:["name"]).map(k=>`<label>${k}<input data-k="${k}" value="${e(p[k])}"></label>`).join("")}<button data-act="player">Save player</button><button data-act="add">Add as new player</button><button data-act="del">Remove player</button>`)+card(assets?`<h3>Player portrait</h3><label>Choose player<select id="pp">${opts(a)}</select></label><input type="file" id="pf" accept="image/*"><button data-act="photo">Upload portrait</button><h3>Gallery photo</h3><input type="file" id="gf" accept="image/*"><input id="gc" maxlength="80" placeholder="Caption"><button data-act="gadd">Add to gallery</button><div id="um" role="status"></div>${shots.map(g=>`<div>${e(g.caption||"Photo")} <button data-act="gdel" data-id="${e(g.id)}">Remove</button></div>`).join("")}`:"Photo uploads are available to the owner and editors.")+card(["news","rank","awards","matches","legends","quotes"].map(k=>`<label>${k}<textarea rows="4" data-d="${k}">${e(D[k])}</textarea></label>`).join("")+`<small>One item per line. Matches: status|teams|score|date|scorers|assists|man of match|highlight</small><br><button data-act="text">Save content</button><div id="msg" role="status"></div>`)}};
+const page=()=>Object.keys(V).find(k=>k.replace(/ /g,"-").toLowerCase()==location.hash.slice(1))||"Home";
+function draw(){const c=page();$("#nav").innerHTML=Object.keys(V).map(k=>`<a class="${k==c?"on":""}" href="#${k.replace(/ /g,"-").toLowerCase()}">${k}</a>`).join("");$("#m").innerHTML=V[c]()}
+const refresh=()=>{if(!["Admin","Reviews"].includes(page())||!$("#m").contains(document.activeElement))draw()};
+addEventListener("hashchange",draw);
+$("#m").onchange=x=>{if(x.target.id=="a"){a=+x.target.value;draw()}if(x.target.id=="b"){b=+x.target.value;draw()}};
+$("#m").onclick=async x=>{const t=x.target.closest("[data-act]");if(!t)return;const k=t.dataset.act,say=s=>{const m=$("#msg-"+k)||$("#msg");if(m)m.textContent=s};
+if(k=="unlock"){try{token=$("#pw").value.trim();const q=await gh("");if(!(await q.json()).permissions?.push)throw 0;await load();unlocked=true;assets=store;draw()}catch(err){token="";$("#pm").textContent="Login failed. Check the token and that this is your GitHub Pages site."}return}
+if(k=="quote"){const q=L(D.quotes);$("#q").textContent=q[Math.random()*q.length|0]||"";return}
+if(["photo","gadd","gdel"].includes(k)){const um=s=>{const m=$("#um");if(m)m.textContent=s};
+try{if(k=="gdel"){const g=shots.find(g=>g.id==t.dataset.id);await db.doc("gallery/"+g.id).delete();await assets.delete(g.photo);return}
+const f=$(k=="photo"?"#pf":"#gf").files[0];if(!f)return um("Choose a photo first.");um("Uploading…");if(k=="photo")a=+$("#pp").value;const{id}=await assets.upload(f);
+if(k=="photo")await db.doc("site/photos").set({...photos,[D.players[a].name]:id});else await db.collection("gallery").doc(String(Date.now())).set({photo:id,caption:$("#gc").value.trim()});um("Uploaded.")}
+catch(err){um("That didn’t work. "+(err.message||""))}return}
+try{
+if(k=="review"){if(!db||!uid)return say("Sign in on the published page to send a review.");const text=$("#rt").value.trim();if($("#trap").value)return;if(text.length<5)return say("Write at least 5 characters.");
+await db.doc("inbox/"+uid).set({name:$("#rn").value.trim(),stars:+$("#rs").value,text,fav:$("#fav").value,fun:$("#fun").value,best:$("#best").value,at:Date.now()});return say("Review sent. Waiting for approval.")}
+if(k=="ok"){const{id,...r}=pending[t.dataset.i];await db.doc("approved/"+id).set(r);await db.doc("inbox/"+id).delete()}
+else if(k=="no")await db.doc("inbox/"+pending[t.dataset.i].id).delete();
+else if(k=="hide")await db.doc("approved/"+t.dataset.id).delete();
+else{const n=structuredClone(D),p={};document.querySelectorAll("[data-k]").forEach(i=>p[i.dataset.k]=i.value);
+if(k=="goals")document.querySelectorAll(".gl").forEach((x,i)=>n.players[i].goals=x.value);
+if(k=="awards")n.awards=[...document.querySelectorAll(".aw")].map(d=>[d.querySelector("input").value.trim().replace(/\|/g,""),d.querySelector("select").value]).filter(x=>x[0]).map(x=>x.join("|")).join("\n");
+if(k=="player")n.players[a]=p;if(k=="add")n.players.push(p);if(k=="del")n.players.splice(a,1);
+if(k=="text")document.querySelectorAll("[data-d]").forEach(i=>n[i.dataset.d]=i.value);
+await db.doc("site/main").set(n);D=n;if(k=="del")a=0;draw();say("Saved.")}
+}catch(err){say("Not saved. Check your token, then try again.")}};
+delete V.Reviews;draw();
+// Admin changes are saved as files in this GitHub repository
+let token="",data={},queue=Promise.resolve();
+const owner=location.hostname.split(".")[0],repo=location.pathname.split("/")[1]||location.hostname;
+const gh=(path,opt={})=>fetch(`https://api.github.com/repos/${owner}/${repo}${path}`,{cache:"no-store",...opt,headers:{Accept:"application/vnd.github+json",...(token&&{Authorization:"Bearer "+token})}});
+const put=async(file,content)=>{const old=await gh("/contents/"+file);const sha=old.ok?(await old.json()).sha:undefined;const q=await gh("/contents/"+file,{method:"PUT",body:JSON.stringify({message:"Update "+file,content,sha})});if(!q.ok)throw Error("GitHub refused the save.")};
+const b64=t=>btoa(unescape(encodeURIComponent(t))),text=t=>decodeURIComponent(escape(atob(t.replace(/\n/g,""))));
+function apply(){if(data.site)D=data.site;photos=Object.fromEntries(D.players.map(p=>[p.name,data.photos?.[p.name]||p.name.split(" ")[0].toLowerCase()+".jpg"]));shots=data.gallery||[]}
+const save=change=>queue=queue.catch(()=>{}).then(async()=>{const next=structuredClone(data);change(next);await put("data.json",b64(JSON.stringify(next)));data=next;apply();draw()});
+async function load(){if(token){const q=await gh("/contents/data.json");if(q.ok)data=JSON.parse(text((await q.json()).content));else if(q.status!=404)throw 0}else{const q=await fetch("data.json?t="+Date.now());if(q.ok)data=await q.json()}loaded=true;apply()}
+db={doc:p=>({set:v=>save(d=>{if(p=="site/main")d.site=v;else d.photos=v}),delete:()=>save(d=>d.gallery=(d.gallery||[]).filter(g=>"gallery/"+g.id!=p))}),collection:()=>({doc:id=>({set:v=>save(d=>d.gallery=[...(d.gallery||[]),{...v,id}])})})};
+const store={delete:async()=>{},upload:async f=>{const i=await createImageBitmap(f),k=Math.min(1,900/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);const id="photo-"+Date.now()+".jpg";await put(id,c.toDataURL("image/jpeg",.8).split(",")[1]);return{id}}};
+V.Gallery=()=>`<h2>Gallery</h2>`+grid([...shots.map(g=>({src:g.photo,caption:g.caption})),...[1,2,3,4,5,6,7,8,9].flatMap(n=>["jpg","jpeg","png","JPG"].map(t=>({src:`gallery${n}.${t}`})))].map(g=>`<div class="c"><img class="ph" src="${e(g.src)}" alt="${e(g.caption||"GNFF photo")}" onerror="this.parentNode.remove()">${e(g.caption)}</div>`));
+apply();load().then(draw).catch(()=>{});
+</script></body></html>
